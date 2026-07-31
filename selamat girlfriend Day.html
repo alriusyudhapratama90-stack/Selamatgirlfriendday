@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif, cursive;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Container Halaman Depan */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .welcome-screen h2 {
+            color: #d63384;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tombol Masuk */
+        .btn-masuk {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background-color: #ff4d6d;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-masuk:hover {
+            background-color: #ff758f;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Konten Utama (Tersembunyi Awalnya) */
+        .main-content {
+            display: none;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease;
+            max-width: 90%;
+            z-index: 2;
+        }
+
+        .main-content.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .card h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Animasi Pulse Teks */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Animasi Hujan Love */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            top: -10vh;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Layar Awal -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <h2>Ada pesan spesial buat kamu pencett ajaa... ✨</h2>
+        <button class="btn-masuk" onclick="bukaPesan()">Masuk ❤️</button>
+    </div>
+
+    <!-- Pesan Setelah Tombol Diklik -->
+    <div class="main-content" id="mainContent">
+        <div class="card">
+            <h1>Happy Girlfriend Day adekk ku sayangg ! 💖</h1>
+            <p>Terima kasih sudah ada di hidup abang ya dek abang berterimakasih banget ada adek, adek tau ngga setelah ada adek itu kayak hari hari abang tuh kaya berwarna dek setelah ada adek, oh iya abangg mau bilang sesuatu makasih ya dek atas waktu adek maaf bila abang ganggu atau abang kasar sama adek, i lovee youuu adeekk abangg sayangg adeekk💕✨</p>
+
+          
+        </div>
+    </div>
+
+    <script>
+        function bukaPesan() {
+            // Sembunyikan layar awal
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            welcomeScreen.style.opacity = '0';
+            welcomeScreen.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                
+                // Tampilkan pesan utama
+                const mainContent = document.getElementById('mainContent');
+                mainContent.classList.add('active');
+                
+                // Jalankan animasi love terus menerus
+                setInterval(createHeart, 250);
+            }, 800);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Variasi bentuk/karakter love
+            const hearts = ['💖', '💗', '❤️', '💕', '🌸'];
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            // Posisi dan ukuran acak
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's'; // 3 - 5 detik
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px'; // 15 - 35px
+            
+            document.body.appendChild(heart);
+
+            // Hapus elemen setelah animasi selesai agar tidak memberatkan browser
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
